@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+.git/
+.gitignore
+Dockerfile
+.dockerignore
+model.pkl
+# model.pkl is excluded if you want to retrain on start, 
+# but for deployment, we usually WANT it. 
+# Removing it from ignore to ensure it's included in the image.
