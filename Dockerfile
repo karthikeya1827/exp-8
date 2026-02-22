@@ -21,7 +21,7 @@ ENV PYTHONUNBUFFERED=1
 
 # Health check to ensure the container is running correctly
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-    CMD python3 -c 'import urllib.request; urllib.request.urlopen("http://localhost:8080/health")'
+    CMD python3 -c "import urllib.request; import os; port = os.environ.get('PORT', '8080'); urllib.request.urlopen(f'http://localhost:{port}/health')"
 
 # Run the application using gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:8080", "app:app"]
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-8080} app:app"]

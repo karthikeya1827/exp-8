@@ -1,10 +1,20 @@
-﻿import flask
-from flask import Flask, render_template, request, jsonify
+﻿import os
 import pickle
 import numpy as np
 import pandas as pd
+from dotenv import load_dotenv
+import flask
+from flask import Flask, render_template, request, jsonify
+
+# Load environment variables
+load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = os.environ.get('APP_SECRET_KEY', 'default_secret_key')
+
+# Configuration from env
+PORT = int(os.environ.get('PORT', 8080))
+DEBUG = os.environ.get('FLASK_ENV') == 'development'
 
 # Load the model and encoders
 try:
@@ -63,4 +73,4 @@ def predict():
         return jsonify({'error': str(e)}), 400
 
 if __name__ == '__main__':
-    app.run(debug=True, port=8080)
+    app.run(debug=DEBUG, port=PORT, host='0.0.0.0')

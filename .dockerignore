@@ -10,5 +10,9 @@ ENV/
 Dockerfile
 .dockerignore
 
+# Sensitive files
+.env
+.env.*
+
 # Include model.pkl in the image for predictions
 !model.pkl
