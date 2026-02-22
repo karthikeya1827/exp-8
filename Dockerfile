@@ -19,5 +19,9 @@ EXPOSE 8080
 # Environment variable to ensure output is sent straight to terminal without buffering
 ENV PYTHONUNBUFFERED=1
 
+# Health check to ensure the container is running correctly
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+    CMD python3 -c 'import urllib.request; urllib.request.urlopen("http://localhost:8080/health")'
+
 # Run the application using gunicorn
 CMD ["gunicorn", "--bind", "0.0.0.0:8080", "app:app"]
